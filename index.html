@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Ucapan Ultah Nafisa Putri</title>
+<style>
+  body { font-family: Arial; text-align: center; background: pink; color: #fff; }
+  h1 { margin-top: 20px; animation: fadeIn 2s; }
+  #gallery img { width: 120px; margin: 10px; border-radius: 10px; cursor: pointer; transition: transform 0.3s; }
+  #gallery img:hover { transform: scale(1.1); }
+  #gameContainer { margin-top: 20px; }
+  input { padding: 5px; width: 100px; }
+  button { padding: 5px 10px; margin-left: 5px; cursor: pointer; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<h1>Selamat Ulang Tahun, Nafisa Putri! 🎉</h1>
+
+<div id="gallery">
+  <img src="foto1.jpg" alt="Foto 1" onclick="playGame(1)">
+  <img src="foto2.jpg" alt="Foto 2" onclick="playGame(2)">
+  <img src="foto3.jpg" alt="Foto 3" onclick="playGame(3)">
+  <img src="foto4.jpg" alt="Foto 4" onclick="playGame(4)">
+  <img src="foto5.jpg" alt="Foto 5" onclick="playGame(5)">
+</div>
+
+<div id="gameContainer">
+  <p id="gameText"></p>
+  <input type="number" id="guessInput" placeholder="Tebak usianya...">
+  <button onclick="checkAnswer()">Submit</button>
+</div>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let currentPhoto = 0;
+
+function playGame(photoNum) {
+  currentPhoto = photoNum;
+  document.getElementById("gameText").innerText = `Ini foto nomor ${photoNum}. Tebak berapa usia Nafisa!`;
+}
+
+function checkAnswer() {
+  const guess = document.getElementById("guessInput").value;
+  if (guess == 17) {
+    document.getElementById("gameText").innerText = "🎉 Tebakan benar! Nafisa berusia 17 tahun! 🎉";
+    alert("Selamat ulang tahun Nafisa dari abang Fauzan! 🥰");
+  } else {
+    document.getElementById("gameText").innerText = "Ups, coba lagi!";
+  }
+}
+</script>
+</body>
+</html>
